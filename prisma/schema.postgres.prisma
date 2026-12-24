@@ -1,0 +1,185 @@
+// Schema siap pakai untuk migrasi ke Supabase PostgreSQL (Phase 1 + 2 + 3).
+// Cara pakai: cp prisma/schema.postgres.prisma prisma/schema.prisma
+// lalu: pnpm prisma generate && pnpm prisma db push && pnpm tsx prisma/seed.ts
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  name         String
+  sidebarLabel String
+  description  String
+  accentColor  String       @default("#D84040")
+  sortOrder    Int          @default(0)
+  isActive     Boolean      @default(true)
+  listings     Listing[]
+  submissions  Submission[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model Brand {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  logoUrl      String?
+  description  String?
+  websiteUrl   String?
+  instagramUrl String?
+  listings     Listing[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Tag {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  name      String
+  listings  ListingTag[]
+  createdAt DateTime     @default(now())
+}
+
+model Listing {
+  id              String              @id @default(cuid())
+  slug            String              @unique
+  title           String
+  excerpt         String
+  description     String
+  imageUrl        String
+  type            String              @default("PRODUCT")
+  status          String              @default("DRAFT")
+  isFeatured      Boolean             @default(false)
+  isDeal          Boolean             @default(false)
+  dealLabel       String?
+  dealExpiry      DateTime?
+  priceLabel      String?
+  locationLabel   String?
+  destinationUrl  String
+  destinationType String              @default("AFFILIATE")
+  affiliateTag    String?
+  categoryId      String
+  category        Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brandId         String?
+  brand           Brand?              @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  tags            ListingTag[]
+  collections     CollectionListing[]
+  savedBy         SavedListing[]
+  analyticsEvents AnalyticsEvent[]
+  publishedAt     DateTime?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId, status])
+  @@index([isFeatured, status])
+  @@index([isDeal, status])
+  @@index([type, status])
+}
+
+model ListingTag {
+  listingId String
+  tagId     String
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, tagId])
+  @@index([tagId])
+}
+
+model Collection {
+  id          String              @id @default(cuid())
+  slug        String              @unique
+  title       String
+  description String
+  coverImage  String?
+  isFeatured  Boolean             @default(false)
+  status      String              @default("PUBLISHED")
+  listings    CollectionListing[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model CollectionListing {
+  collectionId String
+  listingId    String
+  sortOrder    Int        @default(0)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  listing      Listing    @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, listingId])
+  @@index([listingId])
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  savedItems   SavedListing[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model SavedListing {
+  userId    String
+  listingId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, listingId])
+  @@index([userId, createdAt])
+}
+
+model Submission {
+  id               String   @id @default(cuid())
+  title            String
+  description      String
+  destinationUrl   String
+  imageUrl         String?
+  priceLabel       String?
+  type             String   @default("PRODUCT")
+  categoryId       String
+  category         Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  submitterName    String
+  submitterContact String?
+  status           String   @default("PENDING")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  eventType String
+  source    String?
+  campaign  String?
+  referrer  String?
+  createdAt DateTime @default(now())
+
+  @@index([listingId, eventType, createdAt])
+  @@index([eventType, createdAt])
+}
+
+model SearchLog {
+  id           String   @id @default(cuid())
+  query        String
+  resultsCount Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
