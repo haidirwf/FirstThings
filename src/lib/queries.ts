@@ -249,9 +249,9 @@ export async function searchPublishedListings(params: SearchListingsParams) {
         ? [
             {
               OR: [
-                { title: { contains: q } },
-                { excerpt: { contains: q } },
-                { description: { contains: q } },
+                { title: { contains: q, mode: "insensitive" as const } },
+                { excerpt: { contains: q, mode: "insensitive" as const } },
+                { description: { contains: q, mode: "insensitive" as const } },
               ],
             },
           ]

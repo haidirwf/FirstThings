@@ -44,9 +44,6 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["192.168.1.15", "*.lhr.life", "*.app.lhr.life"],
-  outputFileTracingIncludes: {
-    "/**": ["./prisma/dev.db"],
-  },
   turbopack: {
     rules: {
       "*.css": {

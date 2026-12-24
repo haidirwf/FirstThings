@@ -107,7 +107,7 @@ export async function saveValidatedImageUpload(
 
   const safeFilename = `${crypto.randomUUID()}.${detected.ext}`;
 
-  // Jika env Supabase Storage dikonfigurasi (produksi/Vercel), unggah langsung ke Supabase Storage
+  // Jika env Supabase Storage dikonfigurasi, unggah langsung ke Supabase Storage
   const supabasePublicUrl = await uploadToSupabaseStorage(
     buffer,
     safeFilename,
@@ -119,6 +119,13 @@ export async function saveValidatedImageUpload(
       mime: detected.mime,
       size: buffer.length,
     };
+  }
+
+  // Di Vercel/produksi, tolak fallback disk lokal karena filesystem bersifat ephemeral
+  if (process.env.VERCEL || process.env.NODE_ENV === "production") {
+    throw new Error(
+      "SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib dikonfigurasi untuk unggah foto di produksi."
+    );
   }
 
   // Fallback lokal untuk development

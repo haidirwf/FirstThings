@@ -1,33 +1,37 @@
-# Panduan Deploy ke Vercel (Pre-Supabase Preview)
+# Panduan Deploy ke Vercel + Supabase PostgreSQL (Produksi, Tanpa Mock)
 
-Project ini sudah dikonfigurasi agar langsung jalan di **Vercel** (region `sin1` / Singapura) bahkan sebelum dihubungkan ke Supabase PostgreSQL.
+Project ini sudah menggunakan **Prisma + PostgreSQL** secara penuh, tanpa data mock maupun fallback SQLite.
 
-## Langkah Deploy
+## 1. Siapkan Supabase
+1. Buka dashboard Supabase project kamu > **Settings > Database** dan salin:
+   - **Connection string (Transaction Pooler, port `6543`)** untuk `DATABASE_URL` (pastikan diakhiri `?pgbouncer=true`).
+   - **Direct connection (port `5432`)** untuk `DIRECT_URL`.
+2. Buka **Storage > New Bucket**, buat bucket publik bernama `listings` (centang **Public bucket**).
+3. Buka **Settings > API**, salin **Project URL** (`SUPABASE_URL`) dan **`service_role` secret key** (`SUPABASE_SERVICE_ROLE_KEY`).
 
-1. **Push ke GitHub:**
-   ```bash
-   git remote add origin https://github.com/<username>/<repo>.git
-   git branch -M main
-   git push -u origin main
-   ```
-2. **Import di Vercel:**
-   - Buka [vercel.com/new](https://vercel.com/new) dan pilih repository tersebut.
-   - Framework (`Next.js`), Install (`pnpm install`), dan Build (`pnpm run vercel-build`) akan otomatis terbaca dari `vercel.json`.
-3. **Isi Environment Variables di Vercel (Settings > Environment Variables):**
-   - `DATABASE_URL`: `file:./dev.db`
-   - `NEXT_PUBLIC_SITE_URL`: `https://<nama-project>.vercel.app`
-   - `ADMIN_EMAIL`: `admin@persulungan.id`
-   - `ADMIN_PASSWORD_HASH`: generate hash baru yang kuat dengan perintah:
-     ```bash
-     node -e "const c=require('crypto');const s=c.randomBytes(16).toString('hex');const k=c.scryptSync('GANTI_PASSWORD_BARU',s,64).toString('hex');console.log('scrypt:'+s+':'+k)"
-     ```
-   - `AUTH_SECRET`: generate secret acak 32-byte dengan perintah:
-     ```bash
-     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-     ```
-4. Klik **Deploy**.
+## 2. Isi Environment Variables di Vercel
+Buka project kamu di [vercel.com](https://vercel.com) > **Settings > Environment Variables**, lalu tambahkan:
+- `DATABASE_URL` = Transaction Pooler URL Supabase (`postgresql://...6543/postgres?pgbouncer=true`)
+- `DIRECT_URL` = Direct URL Supabase (`postgresql://...5432/postgres`)
+- `SUPABASE_URL` = `https://<project-ref>.supabase.co`
+- `SUPABASE_SERVICE_ROLE_KEY` = service role key Supabase
+- `SUPABASE_STORAGE_BUCKET` = `listings`
+- `NEXT_PUBLIC_SITE_URL` = `https://<domain-vercel-kamu>.vercel.app`
+- `ADMIN_EMAIL` = email admin CMS kamu (mis. `admin@persulungan.id`)
+- `ADMIN_PASSWORD_HASH` = generate dengan:
+  ```bash
+  node -e "const c=require('crypto');const s=c.randomBytes(16).toString('hex');const k=c.scryptSync('PASSWORD_KUAT_KAMU',s,64).toString('hex');console.log('scrypt:'+s+':'+k)"
+  ```
+- `AUTH_SECRET` = generate dengan:
+  ```bash
+  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+  ```
 
-## Catatan Penting Sebelum Supabase Terhubung
-- Selama memakai `DATABASE_URL=file:./dev.db` di Vercel, database SQLite disalin otomatis ke `/tmp/firstthings.db` saat runtime sehingga seluruh halaman publik, daftar akun, simpan item, dan CMS tetap berfungsi untuk preview.
-- Karena `/tmp` di Vercel bersifat sementara (*ephemeral*), perubahan data baru di CMS akan kembali ke data seed saat serverless instance restart.
-- Begitu kamu siap memakai data permanen, ikuti [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) lalu ganti `DATABASE_URL`, `DIRECT_URL`, dan variabel `SUPABASE_*` di Vercel.
+## 3. Deploy
+Saat deploy, `pnpm run vercel-build` akan otomatis:
+1. Menjalankan `prisma generate`
+2. Menjalankan `prisma db push` ke Supabase PostgreSQL
+3. Menyiapkan 8 kategori resmi Persulungan (tanpa produk/data mock apa pun)
+4. Menjalankan `next build`
+
+Setelah live, langsung buka `https://<domain-kamu>/admin/login` untuk mulai mengunggah produk nyata.

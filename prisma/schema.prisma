@@ -1,10 +1,15 @@
+// Schema siap pakai untuk migrasi ke Supabase PostgreSQL (Phase 1 + 2 + 3).
+// Cara pakai: cp prisma/schema.postgres.prisma prisma/schema.prisma
+// lalu: pnpm prisma generate && pnpm prisma db push && pnpm tsx prisma/seed.ts
+
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Category {
@@ -52,8 +57,8 @@ model Listing {
   excerpt         String
   description     String
   imageUrl        String
-  type            String              @default("PRODUCT") // PRODUCT | PLACE | SERVICE | EXPERIENCE | CONTENT
-  status          String              @default("DRAFT")   // DRAFT | PUBLISHED | SCHEDULED | ARCHIVED
+  type            String              @default("PRODUCT")
+  status          String              @default("DRAFT")
   isFeatured      Boolean             @default(false)
   isDeal          Boolean             @default(false)
   dealLabel       String?
@@ -149,7 +154,7 @@ model Submission {
   category         Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   submitterName    String
   submitterContact String?
-  status           String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  status           String   @default("PENDING")
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -160,7 +165,7 @@ model AnalyticsEvent {
   id        String   @id @default(cuid())
   listingId String
   listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
-  eventType String   // VIEW | CLICK
+  eventType String
   source    String?
   campaign  String?
   referrer  String?

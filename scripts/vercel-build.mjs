@@ -1,23 +1,18 @@
 import { execSync } from "node:child_process";
 
-function run(cmd, extraEnv = {}) {
+function run(cmd) {
   console.log(`\n> ${cmd}`);
-  execSync(cmd, {
-    stdio: "inherit",
-    env: { ...process.env, ...extraEnv },
-  });
+  execSync(cmd, { stdio: "inherit", env: process.env });
 }
 
 const dbUrl = (process.env.DATABASE_URL || "").trim();
-const isSqlite = !dbUrl || dbUrl.startsWith("file:");
 
 run("pnpm exec prisma generate");
 
-if (isSqlite) {
-  const sqliteEnv = { DATABASE_URL: "file:./dev.db" };
-  run("pnpm exec prisma db push --accept-data-loss", sqliteEnv);
-  run("pnpm exec tsx prisma/seed.ts", sqliteEnv);
-  run("pnpm exec tsx prisma/seed-phase23.ts", sqliteEnv);
+// Saat deploy produksi ke Supabase PostgreSQL, sinkronkan schema & inisialisasi 8 kategori (tanpa data mock)
+if (dbUrl.startsWith("postgres://") || dbUrl.startsWith("postgresql://")) {
+  run("pnpm exec prisma db push --skip-generate");
+  run("pnpm exec tsx prisma/seed-categories.ts");
 }
 
 run("pnpm exec next build");
