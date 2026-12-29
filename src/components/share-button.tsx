@@ -6,14 +6,17 @@ import { cn } from "@/lib/utils";
 
 interface ShareButtonProps {
   title: string;
+  url?: string;
   className?: string;
 }
 
-export function ShareButton({ title, className }: ShareButtonProps) {
+export function ShareButton({ title, url: customUrl, className }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
-    const url = window.location.href;
+    const url = customUrl
+      ? new URL(customUrl, window.location.origin).toString()
+      : window.location.href;
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({ title, url });

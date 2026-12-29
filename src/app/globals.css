@@ -66,8 +66,38 @@ body {
   animation: ft-fade-up 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes ft-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ft-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-backdrop-in {
+  animation: ft-fade-in 0.2s ease-out both;
+}
+
+.animate-modal-in {
+  animation: ft-modal-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-page-enter {
+  .animate-page-enter,
+  .animate-backdrop-in,
+  .animate-modal-in {
     animation: none;
   }
 }
