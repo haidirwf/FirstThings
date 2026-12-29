@@ -83,12 +83,12 @@ export function ListingCard({
           )}
         </div>
 
-        <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-ink group-hover:text-brand transition-colors">
+        <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-ink group-hover:text-brand transition-colors">
           {listing.title}
         </h3>
 
         {displayPrice && (
-          <p className="mt-2 text-[15px] font-bold tracking-tight tabular-nums text-ink">
+          <p className="mt-1 text-[17px] font-bold leading-tight tracking-tight tabular-nums text-ink">
             {displayPrice}
           </p>
         )}
