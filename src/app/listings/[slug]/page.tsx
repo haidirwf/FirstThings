@@ -191,12 +191,6 @@ export default async function ListingDetailPage({
                     <ShareButton title={listing.title} className="w-full sm:w-32" />
                   </div>
                 </div>
-
-                {listing.destinationType === "AFFILIATE" && (
-                  <p className="text-center text-xs text-muted">
-                    Tautan affiliate tanpa biaya tambahan.
-                  </p>
-                )}
               </div>
             </div>
           </div>

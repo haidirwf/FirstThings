@@ -161,21 +161,6 @@ export function ListingModal({ listing, isSaved, onClose }: ListingModalProps) {
                   className="h-10 w-full text-xs"
                 />
               </div>
-
-              <div className="flex items-center justify-between pt-1 text-xs text-muted">
-                <span>
-                  {listing.destinationType === "AFFILIATE"
-                    ? "Tautan affiliate tanpa biaya tambahan."
-                    : ""}
-                </span>
-                <Link
-                  href={`/listings/${listing.slug}`}
-                  onClick={onClose}
-                  className="font-semibold text-ink/80 hover:text-brand transition-colors whitespace-nowrap"
-                >
-                  Halaman penuh
-                </Link>
-              </div>
             </div>
           </div>
         </div>
