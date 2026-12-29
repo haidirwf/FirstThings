@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Sparkles,
 } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { ListingCard } from "@/components/listing-card";
@@ -114,25 +113,24 @@ export default async function ListingDetailPage({
         </div>
 
         {/* Konten Utama Detail */}
-        <article className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+        <article className="overflow-hidden rounded-2xl sm:rounded-3xl border border-line bg-surface shadow-sm">
           <div className="grid lg:grid-cols-12">
             {/* Gambar */}
-            <div className="relative lg:col-span-6 bg-canvas min-h-[280px] sm:min-h-[380px]">
+            <div className="relative aspect-[4/5] lg:aspect-auto lg:col-span-6 bg-canvas lg:min-h-[380px]">
               <SafeImage
                 src={listing.imageUrl}
                 alt={listing.title}
                 loading="eager"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+              <div className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 flex flex-wrap gap-2">
                 {listing.isDeal && (
                   <span className="rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-sm">
                     {listing.dealLabel || "Promo"}
                   </span>
                 )}
                 {listing.isFeatured && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm">
                     Sulung Picks
                   </span>
                 )}
@@ -143,7 +141,7 @@ export default async function ListingDetailPage({
             </div>
 
             {/* Info & CTA */}
-            <div className="flex flex-col p-6 sm:p-8 lg:col-span-6">
+            <div className="flex flex-col p-5 sm:p-8 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <Link
                   href={`/categories/${listing.category.slug}`}
@@ -188,18 +186,20 @@ export default async function ListingDetailPage({
                     href={`/go/${listing.slug}?source=detail`}
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-white shadow-sm hover:bg-brand-dark transition-colors"
+                    className="inline-flex h-12 w-full sm:flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-white shadow-sm hover:bg-brand-dark transition-colors"
                   >
                     {ctaLabel}
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
-                  <SaveButton
-                    listingId={listing.id}
-                    initialSaved={savedSet.has(listing.id)}
-                    variant="button"
-                    className="sm:w-32"
-                  />
-                  <ShareButton title={listing.title} className="sm:w-32" />
+                  <div className="grid grid-cols-2 gap-2.5 sm:flex">
+                    <SaveButton
+                      listingId={listing.id}
+                      initialSaved={savedSet.has(listing.id)}
+                      variant="button"
+                      className="w-full sm:w-32"
+                    />
+                    <ShareButton title={listing.title} className="w-full sm:w-32" />
+                  </div>
                 </div>
 
                 {listing.destinationType === "AFFILIATE" && (

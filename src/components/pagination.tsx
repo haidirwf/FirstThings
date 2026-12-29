@@ -34,33 +34,42 @@ export function Pagination({
       {page > 1 ? (
         <Link
           href={buildHref(page - 1)}
-          className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-surface px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand transition-colors"
+          aria-label="Halaman sebelumnya"
+          className="inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-xl border border-line bg-surface px-3 sm:px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand transition-colors"
         >
           <ChevronLeft className="h-4 w-4" />
-          Sebelumnya
+          <span className="hidden sm:inline">Sebelumnya</span>
         </Link>
       ) : (
-        <span className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-canvas px-3.5 text-xs font-bold text-muted opacity-60">
+        <span
+          aria-hidden="true"
+          className="inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-xl border border-line bg-canvas px-3 sm:px-3.5 text-xs font-bold text-muted opacity-60"
+        >
           <ChevronLeft className="h-4 w-4" />
-          Sebelumnya
+          <span className="hidden sm:inline">Sebelumnya</span>
         </span>
       )}
 
       <span className="px-3 text-xs font-semibold text-muted tabular-nums">
-        Halaman {page} / {totalPages}
+        <span className="hidden sm:inline">Halaman </span>
+        {page} / {totalPages}
       </span>
 
       {page < totalPages ? (
         <Link
           href={buildHref(page + 1)}
-          className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-surface px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand transition-colors"
+          aria-label="Halaman berikutnya"
+          className="inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-xl border border-line bg-surface px-3 sm:px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand transition-colors"
         >
-          Berikutnya
+          <span className="hidden sm:inline">Berikutnya</span>
           <ChevronRight className="h-4 w-4" />
         </Link>
       ) : (
-        <span className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-canvas px-3.5 text-xs font-bold text-muted opacity-60">
-          Berikutnya
+        <span
+          aria-hidden="true"
+          className="inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-xl border border-line bg-canvas px-3 sm:px-3.5 text-xs font-bold text-muted opacity-60"
+        >
+          <span className="hidden sm:inline">Berikutnya</span>
           <ChevronRight className="h-4 w-4" />
         </span>
       )}

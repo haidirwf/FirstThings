@@ -72,7 +72,7 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
     <div className="min-h-screen flex flex-col bg-surface">
       {/* Header Putih Satu Baris */}
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-line">
-        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8">
+        <div className="mx-auto grid h-16 max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:px-8 lg:flex lg:justify-between lg:gap-4">
           {/* Kiri: Hamburger (mobile) + Brand Lockup (desktop) */}
           <div className="flex items-center lg:shrink-0">
             <button
@@ -333,13 +333,13 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
       {/* Main Content */}
       <main
         key={pathname}
-        className="animate-page-enter mx-auto w-full max-w-[1360px] flex-1 px-4 py-7 sm:px-8 lg:py-10"
+        className="animate-page-enter mx-auto w-full max-w-[1360px] flex-1 px-4 py-5 sm:px-8 sm:py-7 lg:py-10"
       >
         {children}
       </main>
 
       {/* Footer Bersih */}
-      <footer className="mt-16 border-t border-line bg-canvas/70">
+      <footer className="mt-10 border-t border-line bg-canvas/70 sm:mt-16">
         <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-8">
           <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
             <div className="space-y-2">

@@ -48,7 +48,7 @@ export function FilterBar({
   );
 
   const selectClass =
-    "h-10 w-full sm:w-auto appearance-none rounded-xl border border-line bg-surface pl-3.5 pr-9 text-xs font-semibold text-ink hover:border-line-strong focus:border-brand focus:outline-none cursor-pointer transition-colors";
+    "h-10 w-full min-w-0 truncate sm:w-auto appearance-none rounded-xl border border-line bg-surface pl-3.5 pr-8 text-xs font-semibold text-ink hover:border-line-strong focus:border-brand focus:outline-none cursor-pointer transition-colors";
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

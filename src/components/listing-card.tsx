@@ -43,7 +43,7 @@ export function ListingCard({
 
   return (
     <article className="group relative flex flex-col transition-transform duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-canvas ring-1 ring-inset ring-black/5 transition-shadow duration-300 group-hover:ring-brand-border group-hover:shadow-sm">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-canvas ring-1 ring-inset ring-black/5 transition-shadow duration-300 group-hover:ring-brand-border group-hover:shadow-sm">
         <Link href={`/listings/${listing.slug}`} className="block h-full w-full">
           <SafeImage
             src={listing.imageUrl}
@@ -60,7 +60,7 @@ export function ListingCard({
         <SaveButton
           listingId={listing.id}
           initialSaved={isSaved}
-          className={`absolute right-3 top-3 transition-opacity duration-200 focus-visible:opacity-100 ${
+          className={`absolute right-2.5 top-2.5 sm:right-3 sm:top-3 transition-opacity duration-200 focus-visible:opacity-100 ${
             isSaved
               ? "opacity-100"
               : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -70,9 +70,9 @@ export function ListingCard({
 
       <Link
         href={`/listings/${listing.slug}`}
-        className="mt-3 flex flex-1 flex-col text-left"
+        className="mt-2.5 sm:mt-3 flex flex-1 flex-col text-left"
       >
-        <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-muted">
+        <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-medium text-muted">
           <span className="truncate">{listing.category.sidebarLabel}</span>
           {accentLabel ? (
             <span className="shrink-0 font-semibold text-brand">
@@ -83,12 +83,12 @@ export function ListingCard({
           )}
         </div>
 
-        <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-ink group-hover:text-brand transition-colors">
+        <h3 className="mt-1 line-clamp-2 text-[13px] sm:text-sm font-semibold leading-snug text-ink group-hover:text-brand transition-colors">
           {listing.title}
         </h3>
 
         {displayPrice && (
-          <p className="mt-1 text-[17px] font-bold leading-tight tracking-tight tabular-nums text-ink">
+          <p className="mt-1 text-[15px] sm:text-[17px] font-bold leading-tight tracking-tight tabular-nums text-ink">
             {displayPrice}
           </p>
         )}

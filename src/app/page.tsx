@@ -87,9 +87,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <SiteShell categories={categories} user={user}>
-      <div className="space-y-12 sm:space-y-14">
+      <div className="space-y-9 sm:space-y-14">
         {/* Hero Merah Besar Persulungan */}
-        <section className="relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-center text-white shadow-sm sm:px-12 sm:py-16">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-brand px-5 py-9 text-center text-white shadow-sm sm:px-12 sm:py-16">
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-black/10 blur-3xl" />
 
@@ -113,7 +113,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <div className="pt-2">
               <Link
                 href="/discover"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-brand shadow-xs hover:bg-brand-soft transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-brand shadow-xs hover:bg-brand-soft transition-colors"
               >
                 Jelajahi Kurasi
                 <ArrowRight className="h-4 w-4" />
@@ -322,8 +322,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             )}
 
             {/* Semua 8 Kategori */}
-            <section className="border-y border-line py-12">
-              <div className="mx-auto max-w-xl text-center space-y-1 mb-8">
+            <section className="border-y border-line py-9 sm:py-12">
+              <div className="mx-auto max-w-xl text-center space-y-1 mb-6 sm:mb-8">
                 <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
                   Kategori
                 </h2>
@@ -332,12 +332,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                 {categories.map((cat) => (
                   <Link
                     key={cat.id}
                     href={`/categories/${cat.slug}`}
-                    className="group flex flex-col items-center justify-between rounded-2xl border border-line bg-surface px-4 py-5 sm:px-6 sm:py-6 text-center transition-all hover:-translate-y-0.5 hover:border-brand-border hover:bg-brand-soft/40 hover:shadow-sm"
+                    className="group flex flex-col items-center justify-between rounded-2xl border border-line bg-surface px-3.5 py-4 sm:px-6 sm:py-6 text-center transition-all hover:-translate-y-0.5 hover:border-brand-border hover:bg-brand-soft/40 hover:shadow-sm"
                   >
                     <span className="text-xs font-semibold text-brand">
                       {cat._count.listings} item
@@ -369,17 +369,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 shrink-0">
                 <Link
                   href="/rekomendasi"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark transition-colors"
+                  className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark transition-colors"
                 >
                   Usulkan Rekomendasi
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="mailto:halo@persulungan.id?subject=Kolaborasi%20FIRST%20THINGS"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink hover:border-brand hover:text-brand transition-colors"
+                  className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink hover:border-brand hover:text-brand transition-colors"
                 >
                   Hubungi Tim
                 </a>
