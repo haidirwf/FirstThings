@@ -161,20 +161,8 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
             ))}
           </nav>
 
-          {/* Kanan: Aksi Akun & Tentang */}
+          {/* Kanan: Aksi Akun */}
           <div className="flex items-center justify-end gap-4 lg:shrink-0">
-            <Link
-              href="/about"
-              prefetch={true}
-              className={cn(
-                "hidden lg:inline-flex items-center text-[13px] font-semibold transition-colors",
-                pathname === "/about"
-                  ? "text-brand font-bold"
-                  : "text-muted hover:text-ink"
-              )}
-            >
-              Tentang
-            </Link>
             {user ? (
               <>
                 <Link
