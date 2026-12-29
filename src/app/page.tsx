@@ -9,7 +9,6 @@ import {
   getActiveCategories,
   getDealsListings,
   getFeaturedListings,
-  getLatestListings,
   getPersonalizedListings,
   getPublishedCollections,
   getUserSavedIds,
@@ -53,7 +52,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     featured,
     deals,
     collections,
-    latest,
     filteredResult,
   ] = await Promise.all([
     getActiveCategories(),
@@ -62,7 +60,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     isFiltering ? Promise.resolve([]) : getFeaturedListings(8),
     isFiltering ? Promise.resolve([]) : getDealsListings(4),
     isFiltering ? Promise.resolve([]) : getPublishedCollections(2),
-    isFiltering ? Promise.resolve([]) : getLatestListings(24),
     isFiltering
       ? searchPublishedListings({
           q,
@@ -79,13 +76,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const filtered = filteredResult.items;
 
   const savedSet = new Set(savedIds);
-  const shownIds = new Set([
-    ...featured.map((item) => item.id),
-    ...deals.map((item) => item.id),
-  ]);
-  const latestUnique = latest
-    .filter((item) => !shownIds.has(item.id))
-    .slice(0, 8);
 
   if (isFiltering && q.length >= 2) {
     prisma.searchLog
@@ -325,40 +315,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                     className="inline-flex items-center gap-2 rounded-xl border border-brand px-6 py-2.5 text-sm font-bold text-brand hover:bg-brand hover:text-white transition-colors"
                   >
                     Lihat Semua Promo
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </section>
-            )}
-
-            {/* Temuan Terbaru */}
-            {latestUnique.length > 0 && (
-              <section className="space-y-8">
-                <div className="mx-auto max-w-2xl text-center space-y-1.5">
-                  <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                    Temuan Terbaru
-                  </h2>
-                  <p className="font-serif italic text-lg text-muted">
-                    Baru ditambahkan
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7">
-                  {latestUnique.map((listing) => (
-                    <ListingCard
-                      key={listing.id}
-                      listing={listing}
-                      isSaved={savedSet.has(listing.id)}
-                    />
-                  ))}
-                </div>
-
-                <div className="flex justify-center pt-1">
-                  <Link
-                    href="/discover"
-                    className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3 text-sm font-bold text-white hover:bg-brand-dark transition-colors"
-                  >
-                    Jelajahi Semua Temuan
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
