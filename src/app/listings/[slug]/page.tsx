@@ -113,35 +113,37 @@ export default async function ListingDetailPage({
         </div>
 
         {/* Konten Utama Detail */}
-        <article className="overflow-hidden rounded-2xl sm:rounded-3xl border border-line bg-surface shadow-sm">
-          <div className="grid lg:grid-cols-12">
+        <article className="mx-auto max-w-5xl overflow-hidden rounded-2xl sm:rounded-3xl border border-line bg-surface shadow-sm">
+          <div className="grid lg:grid-cols-12 lg:items-start">
             {/* Gambar */}
-            <div className="relative aspect-[4/5] lg:aspect-auto lg:col-span-6 bg-canvas lg:min-h-[380px]">
-              <SafeImage
-                src={listing.imageUrl}
-                alt={listing.title}
-                loading="eager"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 flex flex-wrap gap-2">
-                {listing.isDeal && (
-                  <span className="rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-sm">
-                    {listing.dealLabel || "Promo"}
+            <div className="p-4 pb-0 sm:p-6 sm:pb-0 lg:col-span-5 lg:p-7">
+              <div className="relative aspect-[4/3] sm:aspect-square lg:aspect-[4/5] w-full max-h-[320px] sm:max-h-[400px] lg:max-h-[460px] overflow-hidden rounded-2xl bg-canvas">
+                <SafeImage
+                  src={listing.imageUrl}
+                  alt={listing.title}
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute left-3 top-3 sm:left-3.5 sm:top-3.5 flex flex-wrap gap-2">
+                  {listing.isDeal && (
+                    <span className="rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-sm">
+                      {listing.dealLabel || "Promo"}
+                    </span>
+                  )}
+                  {listing.isFeatured && (
+                    <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm">
+                      Sulung Picks
+                    </span>
+                  )}
+                  <span className="rounded-full bg-surface/95 px-3 py-1.5 text-xs font-semibold text-ink">
+                    {typeLabel}
                   </span>
-                )}
-                {listing.isFeatured && (
-                  <span className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm">
-                    Sulung Picks
-                  </span>
-                )}
-                <span className="rounded-full bg-surface/95 px-3 py-1.5 text-xs font-semibold text-ink">
-                  {typeLabel}
-                </span>
+                </div>
               </div>
             </div>
 
             {/* Info & CTA */}
-            <div className="flex flex-col p-5 sm:p-8 lg:col-span-6">
+            <div className="flex flex-col p-5 sm:p-7 lg:col-span-7 lg:pl-2 lg:py-7 lg:pr-8">
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <Link
                   href={`/categories/${listing.category.slug}`}
