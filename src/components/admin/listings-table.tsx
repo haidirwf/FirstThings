@@ -175,21 +175,30 @@ export function ListingsTable({ rows }: { rows: AdminListingRow[] }) {
                       <h3 className="text-sm font-bold text-ink leading-snug line-clamp-2">
                         {row.title}
                       </h3>
-                      <StatusBadge status={row.status} />
+                      <button
+                        type="button"
+                        disabled={togglingId === row.id}
+                        onClick={() =>
+                          handleQuickToggle(row.id, {
+                            status: row.status === "PUBLISHED" ? "DRAFT" : "PUBLISHED",
+                          })
+                        }
+                        aria-label="Ubah status tayang atau draf"
+                        className="shrink-0 disabled:opacity-50"
+                      >
+                        <StatusBadge status={row.status} />
+                      </button>
                     </div>
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-                      <span>
+                      <span className="truncate">
                         {row.categoryName} / {LISTING_TYPE_LABELS[row.type] ?? row.type}
                       </span>
-                      {row.isFeatured && (
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand" />
-                      )}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-line pt-3">
-                  <div className="flex items-center gap-4 text-xs tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                  <div className="flex items-center gap-3.5 text-xs tabular-nums">
                     <span className="text-muted">
                       <strong className="text-ink">{row.views}</strong> views
                     </span>
@@ -198,7 +207,24 @@ export function ListingsTable({ rows }: { rows: AdminListingRow[] }) {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={togglingId === row.id}
+                      onClick={() =>
+                        handleQuickToggle(row.id, {
+                          isFeatured: !row.isFeatured,
+                        })
+                      }
+                      aria-label="Toggle Sulung Picks"
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors disabled:opacity-50 ${
+                        row.isFeatured
+                          ? "border-brand bg-brand-soft text-brand"
+                          : "border-line text-muted"
+                      }`}
+                    >
+                      <Sparkles className="h-4 w-4" />
+                    </button>
                     {row.status === "PUBLISHED" && (
                       <Link
                         href={`/listings/${row.slug}`}

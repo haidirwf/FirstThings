@@ -200,7 +200,7 @@ export function AdminShell({
           <div className="w-10" aria-hidden="true" />
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:p-6 lg:p-8 max-w-[1200px] w-full mx-auto min-w-0">
+        <main className="animate-page-enter flex-1 px-4 py-5 sm:p-6 lg:p-8 max-w-[1200px] w-full mx-auto min-w-0">
           {children}
         </main>
       </div>

@@ -228,7 +228,7 @@ export function CollectionsManager({
         {collections.map((col) => (
           <div
             key={col.id}
-            className={`rounded-2xl border bg-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors ${
+            className={`rounded-2xl border bg-surface p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4 transition-colors ${
               editingId === col.id ? "border-brand" : "border-line"
             }`}
           >
@@ -239,7 +239,7 @@ export function CollectionsManager({
                 {col.listingIds.length} item
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center justify-end gap-2 border-t border-line pt-3 sm:border-0 sm:pt-0 shrink-0">
               <Link
                 href={`/curated/${col.slug}`}
                 target="_blank"

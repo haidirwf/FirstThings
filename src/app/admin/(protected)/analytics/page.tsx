@@ -23,22 +23,24 @@ export default async function AdminAnalyticsPage({
         meta={`${formatNumber(summary.totalViews)} views, ${formatNumber(summary.totalClicks)} klik (${formatCTR(summary.totalClicks, summary.totalViews)} CTR)`}
         actions={
           <>
-            {[7, 30, 90].map((d) => (
-              <Link
-                key={d}
-                href={`/admin/analytics?days=${d}`}
-                className={`inline-flex h-10 items-center rounded-xl px-3.5 text-xs font-bold transition-colors ${
-                  days === d
-                    ? "bg-ink text-white"
-                    : "border border-line bg-surface text-ink hover:border-brand"
-                }`}
-              >
-                {d} Hari
-              </Link>
-            ))}
+            <div className="flex flex-1 items-center gap-1.5 sm:flex-initial">
+              {[7, 30, 90].map((d) => (
+                <Link
+                  key={d}
+                  href={`/admin/analytics?days=${d}`}
+                  className={`inline-flex h-10 flex-1 items-center justify-center whitespace-nowrap rounded-xl px-3 text-xs font-bold transition-colors sm:flex-initial sm:px-3.5 ${
+                    days === d
+                      ? "bg-ink text-white"
+                      : "border border-line bg-surface text-ink hover:border-brand"
+                  }`}
+                >
+                  {d} Hari
+                </Link>
+              ))}
+            </div>
             <a
               href={`/api/analytics/export?days=${days}`}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white hover:bg-brand-dark transition-colors"
+              className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-4 text-xs font-bold text-white hover:bg-brand-dark transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -71,35 +73,37 @@ export default async function AdminAnalyticsPage({
             ...summary.dailyTrend.map((d) => Math.max(d.views, d.clicks))
           );
           return (
-            <div className="grid grid-cols-7 sm:grid-cols-14 gap-1.5 sm:gap-2 items-end h-36 pt-2">
-              {summary.dailyTrend.map((day) => {
-                const viewH = Math.max(4, Math.round((day.views / maxVal) * 100));
-                const clickH = Math.max(
-                  day.clicks > 0 ? 6 : 2,
-                  Math.round((day.clicks / maxVal) * 100)
-                );
-                return (
-                  <div
-                    key={day.date}
-                    title={`${day.label}: ${day.views} views, ${day.clicks} klik`}
-                    className="flex h-full flex-col items-center justify-end gap-1.5"
-                  >
-                    <div className="flex w-full flex-1 items-end justify-center gap-0.5">
-                      <div
-                        className="w-2.5 sm:w-3 rounded-t-sm bg-ink/20 transition-all"
-                        style={{ height: `${viewH}%` }}
-                      />
-                      <div
-                        className="w-2.5 sm:w-3 rounded-t-sm bg-brand transition-all"
-                        style={{ height: `${clickH}%` }}
-                      />
+            <div className="overflow-x-auto pb-1">
+              <div className="grid min-w-[440px] grid-cols-14 gap-1.5 sm:gap-2 items-end h-36 pt-2">
+                {summary.dailyTrend.map((day) => {
+                  const viewH = Math.max(4, Math.round((day.views / maxVal) * 100));
+                  const clickH = Math.max(
+                    day.clicks > 0 ? 6 : 2,
+                    Math.round((day.clicks / maxVal) * 100)
+                  );
+                  return (
+                    <div
+                      key={day.date}
+                      title={`${day.label}: ${day.views} views, ${day.clicks} klik`}
+                      className="flex h-full flex-col items-center justify-end gap-1.5"
+                    >
+                      <div className="flex w-full flex-1 items-end justify-center gap-0.5">
+                        <div
+                          className="w-2.5 sm:w-3 rounded-t-sm bg-ink/20 transition-all"
+                          style={{ height: `${viewH}%` }}
+                        />
+                        <div
+                          className="w-2.5 sm:w-3 rounded-t-sm bg-brand transition-all"
+                          style={{ height: `${clickH}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] font-medium text-muted truncate max-w-full">
+                        {day.label.split(" ")[0]}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-medium text-muted truncate max-w-full">
-                      {day.label.split(" ")[0]}
-                    </span>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           );
         })()}
@@ -137,7 +141,9 @@ export default async function AdminAnalyticsPage({
                   key={cmp.campaign}
                   className="flex flex-wrap items-center justify-between gap-2 py-2.5"
                 >
-                  <span className="font-mono font-semibold text-ink">{cmp.campaign}</span>
+                  <span className="font-mono font-semibold text-ink break-all sm:break-normal">
+                    {cmp.campaign}
+                  </span>
                   <div className="flex items-center gap-3 sm:gap-4 tabular-nums">
                     <span className="text-muted">{cmp.views} views</span>
                     <span className="font-bold text-brand">{cmp.clicks} klik</span>

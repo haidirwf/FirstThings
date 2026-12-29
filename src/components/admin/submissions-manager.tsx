@@ -75,7 +75,7 @@ export function SubmissionsManager({ rows }: { rows: SubmissionRow[] }) {
       {rows.map((row) => (
         <div
           key={row.id}
-          className="rounded-2xl border border-line bg-surface p-5 space-y-3"
+          className="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-3"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1 min-w-0">
@@ -110,33 +110,30 @@ export function SubmissionsManager({ rows }: { rows: SubmissionRow[] }) {
           <p className="text-xs leading-relaxed text-ink/90">{row.description}</p>
 
           <div className="flex flex-col gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs text-muted">
+            <div className="min-w-0 break-words text-xs text-muted">
               Pengirim: <strong className="text-ink">{row.submitterName}</strong>
               {row.submitterContact ? ` (${row.submitterContact})` : ""}
               {isSafeHttpUrl(row.destinationUrl) && (
-                <>
-                  {" "}
-                  <a
-                    href={row.destinationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="inline-flex items-center gap-1 font-semibold text-brand hover:underline ml-2"
-                  >
-                    Cek Link
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </>
+                <a
+                  href={row.destinationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="ml-2 inline-flex items-center gap-1 whitespace-nowrap font-semibold text-brand hover:underline"
+                >
+                  Cek Link
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               {row.status === "PENDING" && (
                 <>
                   <button
                     type="button"
                     disabled={busyId === row.id}
                     onClick={() => handleAction(row.id, "APPROVE")}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-bold text-white hover:bg-brand-dark disabled:opacity-50 transition-colors"
+                    className="inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-bold text-white hover:bg-brand-dark disabled:opacity-50 transition-colors"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Tayangkan
@@ -145,7 +142,7 @@ export function SubmissionsManager({ rows }: { rows: SubmissionRow[] }) {
                     type="button"
                     disabled={busyId === row.id}
                     onClick={() => handleAction(row.id, "REJECT")}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 text-xs font-bold text-ink hover:border-brand disabled:opacity-50 transition-colors"
+                    className="inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 text-xs font-bold text-ink hover:border-brand disabled:opacity-50 transition-colors"
                   >
                     <X className="h-3.5 w-3.5" />
                     Tolak
@@ -156,7 +153,7 @@ export function SubmissionsManager({ rows }: { rows: SubmissionRow[] }) {
                 type="button"
                 disabled={busyId === row.id}
                 onClick={() => handleDelete(row.id)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line text-muted hover:border-brand hover:text-brand disabled:opacity-50"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line text-muted hover:border-brand hover:text-brand disabled:opacity-50"
                 aria-label="Hapus kiriman"
               >
                 <Trash2 className="h-4 w-4" />

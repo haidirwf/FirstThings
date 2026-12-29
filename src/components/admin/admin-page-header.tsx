@@ -26,7 +26,7 @@ export function AdminPageHeader({
       </div>
 
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto shrink-0">
           {actions}
         </div>
       )}
