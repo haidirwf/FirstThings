@@ -44,6 +44,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["192.168.1.15", "*.lhr.life", "*.app.lhr.life"],
+  experimental: {
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {

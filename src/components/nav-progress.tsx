@@ -14,6 +14,7 @@ export function NavProgress() {
   const activeRef = useRef(false);
   const tricklerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const safetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastRouteRef = useRef(routeKey);
 
   const clearTimers = useCallback(() => {
@@ -25,7 +26,22 @@ export function NavProgress() {
       clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
     }
+    if (safetyTimerRef.current) {
+      clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = null;
+    }
   }, []);
+
+  const done = useCallback(() => {
+    if (!activeRef.current) return;
+    clearTimers();
+    activeRef.current = false;
+    setProgress(100);
+    hideTimerRef.current = setTimeout(() => {
+      setVisible(false);
+      setProgress(0);
+    }, 240);
+  }, [clearTimers]);
 
   const start = useCallback(() => {
     clearTimers();
@@ -40,18 +56,11 @@ export function NavProgress() {
         return Math.min(88, prev + step);
       });
     }, 180);
-  }, [clearTimers]);
 
-  const done = useCallback(() => {
-    if (!activeRef.current) return;
-    clearTimers();
-    activeRef.current = false;
-    setProgress(100);
-    hideTimerRef.current = setTimeout(() => {
-      setVisible(false);
-      setProgress(0);
-    }, 240);
-  }, [clearTimers]);
+    safetyTimerRef.current = setTimeout(() => {
+      done();
+    }, 10000);
+  }, [clearTimers, done]);
 
   // Selesaikan bar setiap kali rute selesai berubah
   useEffect(() => {
