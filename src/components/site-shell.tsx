@@ -70,10 +70,11 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
 
   return (
     <div className="min-h-screen flex flex-col bg-surface">
-      {/* Header Putih Bersih */}
+      {/* Header Putih Satu Baris */}
       <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-line">
-        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-8">
-          <div className="flex w-28 sm:w-44 items-center">
+        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8">
+          {/* Kiri: Hamburger (mobile) + Brand Lockup (desktop) */}
+          <div className="flex items-center lg:shrink-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -82,40 +83,102 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
             >
               <Menu className="h-5 w-5" />
             </button>
-            <Link href="/" className="hidden lg:inline-flex items-center">
+            <Link
+              href="/"
+              className="hidden lg:inline-flex flex-col items-start gap-1 hover:opacity-90 transition-opacity"
+              aria-label="FIRST THINGS oleh Persulungan Beranda"
+            >
               <Image
-                src="/images/persulungan-logo.png"
-                alt="Persulungan"
-                width={96}
-                height={22}
-                className="h-4 w-auto object-contain opacity-85 hover:opacity-100 transition-opacity"
+                src="/images/first-things-logo.png"
+                alt="FIRST THINGS"
+                width={210}
+                height={30}
+                className="h-[22px] w-auto object-contain"
                 priority
               />
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-medium leading-none text-muted">
+                <span>by</span>
+                <Image
+                  src="/images/persulungan-logo.png"
+                  alt="Persulungan"
+                  width={96}
+                  height={22}
+                  className="h-[13px] w-auto object-contain"
+                  priority
+                />
+              </span>
             </Link>
           </div>
 
+          {/* Tengah: Brand Lockup (mobile) / Navigasi Utama (desktop) */}
           <Link
             href="/"
-            className="inline-flex items-center justify-center hover:opacity-90 transition-opacity"
-            aria-label="FIRST THINGS Beranda"
+            className="inline-flex flex-col items-center justify-center gap-1 hover:opacity-90 transition-opacity lg:hidden"
+            aria-label="FIRST THINGS oleh Persulungan Beranda"
           >
             <Image
               src="/images/first-things-logo.png"
               alt="FIRST THINGS"
-              width={240}
-              height={35}
-              className="h-6 w-auto object-contain sm:h-7"
+              width={200}
+              height={29}
+              className="h-[19px] w-auto object-contain sm:h-[21px]"
               priority
             />
+            <span className="inline-flex items-center gap-1 text-[10px] font-medium leading-none text-muted">
+              <span>by</span>
+              <Image
+                src="/images/persulungan-logo.png"
+                alt="Persulungan"
+                width={84}
+                height={19}
+                className="h-[11px] w-auto object-contain sm:h-3"
+                priority
+              />
+            </span>
           </Link>
 
-          <div className="flex w-28 sm:w-44 items-center justify-end gap-3">
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden lg:flex h-full items-center justify-center gap-7 overflow-x-auto"
+          >
+            {primaryNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "relative flex h-full items-center whitespace-nowrap text-[13px] font-semibold transition-colors",
+                  item.active
+                    ? "text-brand font-bold"
+                    : "text-ink/75 hover:text-ink"
+                )}
+              >
+                {item.label}
+                {item.active && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Kanan: Aksi Akun & Tentang */}
+          <div className="flex items-center justify-end gap-4 lg:shrink-0">
+            <Link
+              href="/about"
+              className={cn(
+                "hidden lg:inline-flex items-center text-[13px] font-semibold transition-colors",
+                pathname === "/about"
+                  ? "text-brand font-bold"
+                  : "text-muted hover:text-ink"
+              )}
+            >
+              Tentang
+            </Link>
             {user ? (
               <>
                 <Link
                   href="/tersimpan"
                   className={cn(
-                    "inline-flex items-center gap-1.5 text-xs font-semibold transition-colors",
+                    "inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors",
                     pathname === "/tersimpan"
                       ? "text-brand font-bold"
                       : "text-ink/80 hover:text-brand"
@@ -137,55 +200,18 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
               <Link
                 href="/masuk"
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-xs font-semibold transition-colors",
+                  "inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors",
                   pathname === "/masuk"
                     ? "text-brand font-bold"
                     : "text-ink/80 hover:text-brand"
                 )}
               >
                 <User className="h-4 w-4" />
-                <span>Masuk</span>
+                <span className="hidden sm:inline">Masuk</span>
               </Link>
             )}
-            <Link
-              href="/about"
-              className={cn(
-                "hidden lg:inline-flex items-center text-xs font-semibold transition-colors",
-                pathname === "/about"
-                  ? "text-brand font-bold"
-                  : "text-muted hover:text-ink"
-              )}
-            >
-              Tentang
-            </Link>
           </div>
         </div>
-
-        {/* Baris 2: Navigasi Utama Desktop */}
-        <nav
-          aria-label="Navigasi utama"
-          className="hidden lg:block border-t border-line/70"
-        >
-          <div className="mx-auto flex h-11 max-w-[1360px] items-center justify-center gap-8 px-8 overflow-x-auto">
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "relative flex h-full items-center whitespace-nowrap text-xs font-semibold transition-colors",
-                  item.active
-                    ? "text-brand font-bold"
-                    : "text-ink/75 hover:text-ink"
-                )}
-              >
-                {item.label}
-                {item.active && (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
-                )}
-              </Link>
-            ))}
-          </div>
-        </nav>
       </header>
 
       {/* Mobile Drawer dengan animasi slide + fade halus */}
@@ -300,13 +326,16 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
           )}
 
           <div className="mt-6 border-t border-line pt-5">
-            <Image
-              src="/images/persulungan-logo.png"
-              alt="Persulungan"
-              width={110}
-              height={25}
-              className="h-4 w-auto object-contain"
-            />
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
+              <span>by</span>
+              <Image
+                src="/images/persulungan-logo.png"
+                alt="Persulungan"
+                width={110}
+                height={25}
+                className="h-4 w-auto object-contain"
+              />
+            </span>
           </div>
         </aside>
       </div>
