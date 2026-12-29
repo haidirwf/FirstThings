@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -18,94 +19,118 @@ export function liveListingWhere() {
   };
 }
 
-export async function getActiveCategories() {
-  const now = new Date();
-  return prisma.category.findMany({
-    where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
-    include: {
-      _count: {
-        select: {
-          listings: {
-            where: {
-              OR: [
-                { status: "PUBLISHED", publishedAt: null },
-                { status: "PUBLISHED", publishedAt: { lte: now } },
-                { status: "SCHEDULED", publishedAt: { lte: now } },
-              ],
+export const getActiveCategories = unstable_cache(
+  async () => {
+    const now = new Date();
+    return prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { sortOrder: "asc" },
+      include: {
+        _count: {
+          select: {
+            listings: {
+              where: {
+                OR: [
+                  { status: "PUBLISHED", publishedAt: null },
+                  { status: "PUBLISHED", publishedAt: { lte: now } },
+                  { status: "SCHEDULED", publishedAt: { lte: now } },
+                ],
+              },
             },
           },
         },
       },
-    },
-  });
-}
+    });
+  },
+  ["active-categories"],
+  { revalidate: 60 }
+);
 
-export async function getUpcomingCategories() {
-  return prisma.category.findMany({
-    where: { isActive: false },
-    orderBy: { sortOrder: "asc" },
-  });
-}
+export const getUpcomingCategories = unstable_cache(
+  async () => {
+    return prisma.category.findMany({
+      where: { isActive: false },
+      orderBy: { sortOrder: "asc" },
+    });
+  },
+  ["upcoming-categories"],
+  { revalidate: 60 }
+);
 
-export async function getFeaturedListings(limit = 8) {
-  return prisma.listing.findMany({
-    where: {
-      ...liveListingWhere(),
-      isFeatured: true,
-    },
-    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-    take: limit,
-    include: {
-      category: true,
-      brand: true,
-    },
-  });
-}
+export const getFeaturedListings = unstable_cache(
+  async (limit = 8) => {
+    return prisma.listing.findMany({
+      where: {
+        ...liveListingWhere(),
+        isFeatured: true,
+      },
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      take: limit,
+      include: {
+        category: true,
+        brand: true,
+      },
+    });
+  },
+  ["featured-listings"],
+  { revalidate: 60 }
+);
 
-export async function getLatestListings(limit = 16) {
-  return prisma.listing.findMany({
-    where: liveListingWhere(),
-    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-    take: limit,
-    include: {
-      category: true,
-      brand: true,
-    },
-  });
-}
+export const getLatestListings = unstable_cache(
+  async (limit = 16) => {
+    return prisma.listing.findMany({
+      where: liveListingWhere(),
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      take: limit,
+      include: {
+        category: true,
+        brand: true,
+      },
+    });
+  },
+  ["latest-listings"],
+  { revalidate: 60 }
+);
 
-export async function getDealsListings(limit = 32) {
-  const now = new Date();
-  return prisma.listing.findMany({
-    where: {
-      AND: [
-        liveListingWhere(),
-        { isDeal: true },
-        {
-          OR: [{ dealExpiry: null }, { dealExpiry: { gte: now } }],
-        },
-      ],
-    },
-    orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
-    take: limit,
-    include: {
-      category: true,
-      brand: true,
-    },
-  });
-}
+export const getDealsListings = unstable_cache(
+  async (limit = 32) => {
+    const now = new Date();
+    return prisma.listing.findMany({
+      where: {
+        AND: [
+          liveListingWhere(),
+          { isDeal: true },
+          {
+            OR: [{ dealExpiry: null }, { dealExpiry: { gte: now } }],
+          },
+        ],
+      },
+      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
+      take: limit,
+      include: {
+        category: true,
+        brand: true,
+      },
+    });
+  },
+  ["deals-listings"],
+  { revalidate: 60 }
+);
 
-export async function getPublishedCollections(limit = 12) {
-  return prisma.collection.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-    take: limit,
-    include: {
-      _count: { select: { listings: true } },
-    },
-  });
-}
+export const getPublishedCollections = unstable_cache(
+  async (limit = 12) => {
+    return prisma.collection.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      take: limit,
+      include: {
+        _count: { select: { listings: true } },
+      },
+    });
+  },
+  ["published-collections"],
+  { revalidate: 60 }
+);
 
 export async function getCollectionBySlug(slug: string) {
   const now = new Date();
@@ -276,7 +301,9 @@ export async function searchPublishedListings(params: SearchListingsParams) {
     }),
   ]);
 
-  const counts = await getListingEventCounts(rawListings.map((l) => l.id));
+  const counts = isMetricSort
+    ? await getListingEventCounts(rawListings.map((l) => l.id))
+    : new Map<string, { views: number; clicks: number }>();
 
   let enriched = rawListings.map((l) => {
     const stat = counts.get(l.id) ?? { views: 0, clicks: 0 };
