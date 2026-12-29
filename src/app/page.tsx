@@ -241,38 +241,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
             </section>
 
-            {/* Semua 8 Kategori */}
-            <section className="border-y border-line py-12">
-              <div className="mx-auto max-w-xl text-center space-y-1 mb-8">
-                <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                  Kategori
-                </h2>
-                <p className="font-serif italic text-base text-muted sm:text-lg">
-                  Mulai dari yang paling kamu butuhkan hari ini
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/categories/${cat.slug}`}
-                    className="group flex flex-col items-center justify-between rounded-2xl border border-line bg-surface px-4 py-5 sm:px-6 sm:py-6 text-center transition-all hover:-translate-y-0.5 hover:border-brand-border hover:bg-brand-soft/40 hover:shadow-sm"
-                  >
-                    <span className="text-xs font-semibold text-brand">
-                      {cat._count.listings} item
-                    </span>
-                    <h3 className="mt-1.5 text-base sm:text-lg font-bold text-ink group-hover:text-brand-dark transition-colors">
-                      {cat.sidebarLabel}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                      {cat.description}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-
             {/* Koleksi Kurasi (Phase 2) */}
             {collections.length > 0 && (
               <section className="space-y-8">
@@ -396,6 +364,38 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 </div>
               </section>
             )}
+
+            {/* Semua 8 Kategori */}
+            <section className="border-y border-line py-12">
+              <div className="mx-auto max-w-xl text-center space-y-1 mb-8">
+                <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                  Kategori
+                </h2>
+                <p className="font-serif italic text-base text-muted sm:text-lg">
+                  Mulai dari yang paling kamu butuhkan hari ini
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
+                {categories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={`/categories/${cat.slug}`}
+                    className="group flex flex-col items-center justify-between rounded-2xl border border-line bg-surface px-4 py-5 sm:px-6 sm:py-6 text-center transition-all hover:-translate-y-0.5 hover:border-brand-border hover:bg-brand-soft/40 hover:shadow-sm"
+                  >
+                    <span className="text-xs font-semibold text-brand">
+                      {cat._count.listings} item
+                    </span>
+                    <h3 className="mt-1.5 text-base sm:text-lg font-bold text-ink group-hover:text-brand-dark transition-colors">
+                      {cat.sidebarLabel}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {cat.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
             {/* Seksi Kolaborasi & Usulan Rekomendasi (tepat di atas footer) */}
             <section className="rounded-3xl border border-line bg-canvas/70 p-6 sm:p-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
