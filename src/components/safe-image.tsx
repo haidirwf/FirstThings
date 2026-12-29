@@ -33,6 +33,8 @@ export function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
+      fetchPriority={loading === "eager" ? "high" : undefined}
       onError={() => setFailed(true)}
       className={className}
     />

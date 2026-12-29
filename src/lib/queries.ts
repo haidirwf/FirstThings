@@ -345,27 +345,41 @@ export async function searchPublishedListings(params: SearchListingsParams) {
   return cachedBrowseListings(params);
 }
 
-export async function getRelatedListings(
-  listingId: string,
-  categoryId: string,
-  limit = 4
-) {
-  return prisma.listing.findMany({
-    where: {
-      AND: [
-        liveListingWhere(),
-        { id: { not: listingId } },
-        { categoryId },
-      ],
-    },
-    take: limit,
-    orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
-    include: {
-      category: true,
-      brand: true,
-    },
-  });
-}
+export const getListingBySlug = unstable_cache(
+  async (slug: string) => {
+    return prisma.listing.findUnique({
+      where: { slug },
+      include: {
+        category: true,
+        brand: true,
+      },
+    });
+  },
+  ["listing-by-slug"],
+  { revalidate: 60 }
+);
+
+export const getRelatedListings = unstable_cache(
+  async (listingId: string, categoryId: string, limit = 4) => {
+    return prisma.listing.findMany({
+      where: {
+        AND: [
+          liveListingWhere(),
+          { id: { not: listingId } },
+          { categoryId },
+        ],
+      },
+      take: limit,
+      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
+      include: {
+        category: true,
+        brand: true,
+      },
+    });
+  },
+  ["related-listings"],
+  { revalidate: 60 }
+);
 
 export async function getAnalyticsSummary(days = 30) {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);

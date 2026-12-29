@@ -11,8 +11,12 @@ import { SafeImage } from "@/components/safe-image";
 import { SaveButton } from "@/components/save-button";
 import { ShareButton } from "@/components/share-button";
 import { ViewTracker } from "@/components/view-tracker";
-import { prisma } from "@/lib/prisma";
-import { getActiveCategories, getRelatedListings, getUserSavedIds } from "@/lib/queries";
+import {
+  getActiveCategories,
+  getListingBySlug,
+  getRelatedListings,
+  getUserSavedIds,
+} from "@/lib/queries";
 import { getUserSession } from "@/lib/user-auth";
 import {
   LISTING_TYPE_LABELS,
@@ -31,10 +35,7 @@ export async function generateMetadata({
   params,
 }: ListingDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const listing = await prisma.listing.findUnique({
-    where: { slug },
-    select: { title: true, excerpt: true, imageUrl: true, status: true },
-  });
+  const listing = await getListingBySlug(slug);
   if (!listing || listing.status === "DRAFT" || listing.status === "ARCHIVED") {
     return {};
   }
@@ -59,14 +60,7 @@ export default async function ListingDetailPage({
   const [categories, savedIds, listing] = await Promise.all([
     getActiveCategories(),
     getUserSavedIds(user?.uid),
-    prisma.listing.findUnique({
-      where: { slug },
-      include: {
-        category: true,
-        brand: true,
-        tags: { include: { tag: true } },
-      },
-    }),
+    getListingBySlug(slug),
   ]);
 
   const now = new Date();
@@ -74,9 +68,9 @@ export default async function ListingDetailPage({
     listing &&
     listing.category.isActive &&
     ((listing.status === "PUBLISHED" &&
-      (!listing.publishedAt || listing.publishedAt <= now)) ||
+      (!listing.publishedAt || new Date(listing.publishedAt) <= now)) ||
       (listing.status === "SCHEDULED" &&
-        Boolean(listing.publishedAt && listing.publishedAt <= now)));
+        Boolean(listing.publishedAt && new Date(listing.publishedAt) <= now)));
 
   if (!isLive) {
     notFound();
