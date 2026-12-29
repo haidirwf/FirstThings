@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowUpRight,
 } from "lucide-react";
+import { BackButton } from "@/components/back-button";
 import { SiteShell } from "@/components/site-shell";
 import { ListingCard } from "@/components/listing-card";
 import { SafeImage } from "@/components/safe-image";
@@ -102,14 +102,8 @@ export default async function ListingDetailPage({
       <ViewTracker listingId={listing.id} source="detail" />
 
       <div className="space-y-10">
-        <div>
-          <Link
-            href={`/categories/${listing.category.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-brand transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Kembali ke {listing.category.sidebarLabel}
-          </Link>
+        <div className="mx-auto max-w-5xl">
+          <BackButton fallbackHref={`/categories/${listing.category.slug}`} />
         </div>
 
         {/* Konten Utama Detail */}
