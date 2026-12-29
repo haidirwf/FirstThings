@@ -35,10 +35,15 @@ export function ListingCard({
 }) {
   const typeLabel = LISTING_TYPE_LABELS[listing.type] ?? listing.type;
   const displayPrice = formatPriceLabel(listing.priceLabel);
+  const accentLabel = listing.isDeal
+    ? listing.dealLabel || "Promo"
+    : listing.isFeatured
+      ? "Sulung Picks"
+      : null;
 
   return (
     <article className="group relative flex flex-col">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-canvas ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-canvas ring-1 ring-inset ring-black/5 transition-shadow duration-300 group-hover:ring-brand-border">
         <Link href={`/listings/${listing.slug}`} className="block h-full w-full">
           <SafeImage
             src={listing.imageUrl}
@@ -47,23 +52,19 @@ export function ListingCard({
           />
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          {listing.isDeal && (
-            <span className="rounded-lg bg-brand px-2.5 py-1 text-[11px] font-bold text-white shadow-xs">
-              {listing.dealLabel || "Promo"}
-            </span>
-          )}
-          {listing.isFeatured && !listing.isDeal && (
-            <span className="rounded-lg bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-brand shadow-xs backdrop-blur-xs">
-              Sulung Picks
-            </span>
-          )}
-        </div>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-300 ease-out group-hover:scale-x-100"
+        />
 
         <SaveButton
           listingId={listing.id}
           initialSaved={isSaved}
-          className="absolute right-3 top-3"
+          className={`absolute right-3 top-3 transition-opacity duration-200 focus-visible:opacity-100 ${
+            isSaved
+              ? "opacity-100"
+              : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+          }`}
         />
       </div>
 
@@ -73,7 +74,13 @@ export function ListingCard({
       >
         <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-muted">
           <span className="truncate">{listing.category.sidebarLabel}</span>
-          <span className="shrink-0 text-muted/75">{typeLabel}</span>
+          {accentLabel ? (
+            <span className="shrink-0 font-semibold text-brand">
+              {accentLabel}
+            </span>
+          ) : (
+            <span className="shrink-0 text-muted/75">{typeLabel}</span>
+          )}
         </div>
 
         <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-ink group-hover:text-brand transition-colors">
