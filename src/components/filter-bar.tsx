@@ -51,7 +51,7 @@ export function FilterBar({
     "h-10 w-full sm:w-auto appearance-none rounded-xl border border-line bg-surface pl-3.5 pr-9 text-xs font-semibold text-ink hover:border-line-strong focus:border-brand focus:outline-none cursor-pointer transition-colors";
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-canvas/60 p-3 sm:p-3.5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
       <form onSubmit={handleSubmit} className="relative w-full lg:max-w-sm">
         <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-muted" />
         <input
