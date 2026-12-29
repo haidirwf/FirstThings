@@ -42,8 +42,8 @@ export function ListingCard({
       : null;
 
   return (
-    <article className="group relative flex flex-col">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-canvas ring-1 ring-inset ring-black/5 transition-shadow duration-300 group-hover:ring-brand-border">
+    <article className="group relative flex flex-col transition-transform duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-canvas ring-1 ring-inset ring-black/5 transition-shadow duration-300 group-hover:ring-brand-border group-hover:shadow-sm">
         <Link href={`/listings/${listing.slug}`} className="block h-full w-full">
           <SafeImage
             src={listing.imageUrl}

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { NavProgress } from "@/components/nav-progress";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -42,6 +44,9 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${plusJakarta.variable} ${instrumentSerif.variable}`}>
       <body className="min-h-screen bg-canvas text-ink font-sans antialiased">
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         {children}
       </body>
     </html>

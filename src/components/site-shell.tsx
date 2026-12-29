@@ -145,6 +145,7 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 className={cn(
                   "relative flex h-full items-center whitespace-nowrap text-[13px] font-semibold transition-colors",
                   item.active
@@ -164,6 +165,7 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
           <div className="flex items-center justify-end gap-4 lg:shrink-0">
             <Link
               href="/about"
+              prefetch={true}
               className={cn(
                 "hidden lg:inline-flex items-center text-[13px] font-semibold transition-colors",
                 pathname === "/about"
@@ -341,7 +343,10 @@ export function SiteShell({ children, categories, user = null }: SiteShellProps)
       </div>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-7 sm:px-8 lg:py-10">
+      <main
+        key={pathname}
+        className="animate-page-enter mx-auto w-full max-w-[1360px] flex-1 px-4 py-7 sm:px-8 lg:py-10"
+      >
         {children}
       </main>
 

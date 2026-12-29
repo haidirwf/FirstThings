@@ -132,32 +132,36 @@ export const getPublishedCollections = unstable_cache(
   { revalidate: 60 }
 );
 
-export async function getCollectionBySlug(slug: string) {
-  const now = new Date();
-  return prisma.collection.findFirst({
-    where: { slug, status: "PUBLISHED" },
-    include: {
-      listings: {
-        orderBy: { sortOrder: "asc" },
-        where: {
-          listing: {
-            category: { isActive: true },
-            OR: [
-              { status: "PUBLISHED", publishedAt: null },
-              { status: "PUBLISHED", publishedAt: { lte: now } },
-              { status: "SCHEDULED", publishedAt: { lte: now } },
-            ],
+export const getCollectionBySlug = unstable_cache(
+  async (slug: string) => {
+    const now = new Date();
+    return prisma.collection.findFirst({
+      where: { slug, status: "PUBLISHED" },
+      include: {
+        listings: {
+          orderBy: { sortOrder: "asc" },
+          where: {
+            listing: {
+              category: { isActive: true },
+              OR: [
+                { status: "PUBLISHED", publishedAt: null },
+                { status: "PUBLISHED", publishedAt: { lte: now } },
+                { status: "SCHEDULED", publishedAt: { lte: now } },
+              ],
+            },
           },
-        },
-        include: {
-          listing: {
-            include: { category: true, brand: true },
+          include: {
+            listing: {
+              include: { category: true, brand: true },
+            },
           },
         },
       },
-    },
-  });
-}
+    });
+  },
+  ["collection-by-slug"],
+  { revalidate: 60 }
+);
 
 export async function getUserSavedIds(userId: string | undefined): Promise<string[]> {
   if (!userId) return [];
@@ -254,7 +258,7 @@ export interface SearchListingsParams {
   pageSize?: number;
 }
 
-export async function searchPublishedListings(params: SearchListingsParams) {
+async function runSearchPublishedListings(params: SearchListingsParams) {
   const q = params.q?.trim().slice(0, 100) ?? "";
   const categorySlug = params.category?.trim();
   const type = params.type?.trim().toUpperCase();
@@ -325,6 +329,20 @@ export async function searchPublishedListings(params: SearchListingsParams) {
     pageSize,
     totalPages: Math.max(1, Math.ceil(total / pageSize)),
   };
+}
+
+const cachedBrowseListings = unstable_cache(
+  async (params: SearchListingsParams) => runSearchPublishedListings(params),
+  ["browse-listings"],
+  { revalidate: 60 }
+);
+
+export async function searchPublishedListings(params: SearchListingsParams) {
+  const q = params.q?.trim() ?? "";
+  if (q.length > 0) {
+    return runSearchPublishedListings(params);
+  }
+  return cachedBrowseListings(params);
 }
 
 export async function getRelatedListings(
